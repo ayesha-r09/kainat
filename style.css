@@ -1,0 +1,531 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --islamic-green: #228B22;
+    --light-green: #90EE90;
+    --soft-green: #98FB98;
+    --dark-green: #006400;
+    --gold: #D4AF37;
+    --white: #ffffff;
+    --cream: #FFFDD0;
+    --text-dark: #2F4F4F;
+    --text-light: #556B2F;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background: var(--cream);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Islamic Pattern */
+.islamic-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 25% 25%, var(--light-green) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, var(--light-green) 2px, transparent 2px);
+    background-size: 50px 50px;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+/* Navigation */
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1rem 0;
+    box-shadow: 0 2px 20px rgba(34, 139, 34, 0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav-logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--islamic-green);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--soft-green) 50%, var(--light-green) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 80px 20px 20px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.main-title {
+    font-family: 'Amiri', serif;
+    font-size: 4rem;
+    font-weight: 600;
+    color: var(--dark-green);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: fadeInUp 1s ease;
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    animation: fadeInUp 1s ease 0.2s both;
+}
+
+.hero-quote {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--islamic-green);
+    line-height: 1.8;
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero-quote span {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+/* Floating Elements */
+.floating-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.floating {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating.moon { top: 20%; left: 10%; animation-delay: 0s; }
+.floating.star { top: 60%; left: 85%; animation-delay: 1s; }
+.floating.mosque { top: 80%; left: 15%; animation-delay: 2s; }
+.floating.cricket { top: 30%; left: 80%; animation-delay: 3s; }
+.floating.heart { top: 70%; left: 20%; animation-delay: 4s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sections */
+section {
+    padding: 80px 0;
+}
+
+h2 {
+    font-family: 'Amiri', serif;
+    font-size: 2.5rem;
+    text-align: center;
+    color: var(--dark-green);
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: var(--gold);
+}
+
+/* Qualities Section */
+.qualities {
+    background: var(--white);
+}
+
+.qualities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.quality-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(34, 139, 34, 0.1);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.quality-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--islamic-green);
+}
+
+.quality-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(34, 139, 34, 0.2);
+    border-color: var(--light-green);
+}
+
+.quality-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.quality-card h3 {
+    color: var(--dark-green);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    font-family: 'Amiri', serif;
+}
+
+.quality-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* Cricket Section */
+.cricket {
+    background: linear-gradient(135deg, var(--light-green) 0%, var(--islamic-green) 100%);
+    color: white;
+}
+
+.cricket h2 {
+    color: white;
+}
+
+.cricket h2::after {
+    background: var(--gold);
+}
+
+.cricket-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.cricket-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: center;
+    color: var(--text-dark);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.player-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.cricket-card h3 {
+    color: var(--islamic-green);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.cricket-card p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.pak-flag {
+    font-size: 3rem;
+}
+
+.cricket-stats {
+    display: grid;
+    gap: 2rem;
+}
+
+.stat {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 15px;
+    color: var(--text-dark);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--islamic-green);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+/* Islamic Quotes Section */
+.islamic-quotes {
+    background: var(--cream);
+}
+
+.quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.quote-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(34, 139, 34, 0.1);
+    border-right: 4px solid var(--islamic-green);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.quote-card::before {
+    content: '"';
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 4rem;
+    color: var(--light-green);
+    font-family: 'Amiri', serif;
+    opacity: 0.3;
+}
+
+.quote-card:hover {
+    transform: translateY(-5px);
+}
+
+.quote-card p {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    font-style: italic;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+}
+
+.quote-card span {
+    color: var(--islamic-green);
+    font-weight: 500;
+    font-family: 'Amiri', serif;
+}
+
+/* Uplift Section */
+.uplift {
+    background: var(--white);
+}
+
+.uplift-box {
+    background: linear-gradient(135deg, var(--cream), var(--light-green));
+    padding: 3rem;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(34, 139, 34, 0.2);
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    border: 2px solid var(--gold);
+}
+
+.message-container {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+#upliftMessage {
+    font-size: 1.4rem;
+    color: var(--dark-green);
+    font-weight: 500;
+    font-family: 'Amiri', serif;
+}
+
+.islamic-btn {
+    background: linear-gradient(45deg, var(--islamic-green), var(--dark-green));
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 5px 15px rgba(34, 139, 34, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.islamic-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(34, 139, 34, 0.6);
+}
+
+.islamic-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: 0.5s;
+}
+
+.islamic-btn:hover::before {
+    left: 100%;
+}
+
+/* Gallery Section */
+.gallery {
+    background: var(--cream);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-card {
+    background: linear-gradient(135deg, var(--light-green), var(--soft-green));
+    border-radius: 15px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(34, 139, 34, 0.1);
+    transition: all 0.3s ease;
+    border: 2px dashed var(--islamic-green);
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(45deg, transparent 48%, var(--gold) 50%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, var(--gold) 50%, transparent 52%);
+    background-size: 20px 20px;
+    opacity: 0.1;
+}
+
+.gallery-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(34, 139, 34, 0.2);
+}
+
+.gallery-placeholder {
+    color: var(--dark-green);
+    font-weight: 500;
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Footer */
+footer {
+    background: var(--islamic-green);
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    font-family: 'Amiri', serif;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 3rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    .qualities-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cricket-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .uplift-box {
+        padding: 2rem;
+        margin: 0 1rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .quotes-grid {
+        grid-template-columns: 1fr;
+    }
+}
